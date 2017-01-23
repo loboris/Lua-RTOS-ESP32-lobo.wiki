@@ -1,1 +1,1 @@
-[Home](https://github.com/loboris/Lua-RTOS-ESP32-lobo/wiki/Home.md)
+[Home](https://github.com/loboris/Lua-RTOS-ESP32-lobo/wiki/Home)
