@@ -18,6 +18,6 @@ Features:
 * Read from display memory functions included
 
 
-Complete Reference manual is avalable as pdf file. [download](https://github.com/loboris/Lua-RTOS-ESP32-lobo/wiki/files/TFTModule.pdf) [view](https://github.com/loboris/Lua-RTOS-ESP32-lobo/blob/master/Documents/LCD%20Module.pdf)
+Complete Reference manual is avalable as pdf file. [download](https://github.com/loboris/Lua-RTOS-ESP32-lobo/wiki/files/TFTModule.pdf) or [view](https://github.com/loboris/Lua-RTOS-ESP32-lobo/blob/master/Documents/LCD%20Module.pdf)
 
 [Examples](https://github.com/loboris/Lua-RTOS-ESP32-lobo/tree/master/examples)
