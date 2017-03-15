@@ -13,7 +13,7 @@ Please, refer to (http://www.lua.org/manual/5.3/manual.html#6.9) to know more ab
 
 ## os.cpu()
 
-Get the CPU name installed in your board.
+Get the CPU name and CPU revision number, installed in your board.
 
 Arguments: nothing
 
@@ -28,7 +28,7 @@ print("CPU: "..cpu)
 ```
 
 ```lua
-CPU: ESP32
+CPU: ESP32 rev 0
 ```
 
 ## os.version()
@@ -50,6 +50,20 @@ print("OS: "..oss..", version: "..version..", build: "..build)
 ```lua
 OS: Lua RTOS, version: beta 0.1, build: 1481679957
 ```
+
+## os.bootcount()
+
+Get the number of boots from the deep sleep state.
+
+Arguments: nothing
+Returns: the number of boots.
+
+## os.resetreason()
+
+Get the reset reason.
+
+Arguments: nothing
+Returns: reset reason.
 
 # Control commands
 
@@ -81,22 +95,79 @@ Arguments:
 Returns: nothing
 
 ```lua
-/> os.ls("/")
-d              -        tmp
-d              -        www
-d              -        conf
-d              -        log
-d              -        lib
-f             27        test1.lua
-f            956        autorun.lua
-f           1871        lcd.lua
+/ > os.ls()
+d              -                sd
+d              -        Sun Mar 12 12:21:56 2017        examples
+d              -        Sun Mar 12 12:21:57 2017        tests
+f          24576        Tue Mar 14 15:00:50 2017        newyear_128x96.img
+d              -        Sun Mar 12 12:21:56 2017        sys
+f         230456        Mon Mar 13 14:14:59 2017        tiger.bmp
+f          97543        Tue Mar 14 15:01:30 2017        tiger240.jpg
+f              0        Sun Mar 12 12:21:57 2017        autorun.lua
+f            468        Sun Mar 12 12:21:57 2017        system.lua
+f          14045        Mon Mar 13 14:14:06 2017        tftdemo.lua
+f          39360        Mon Mar 13 14:14:37 2017        nature_160x123.img
 ```
 
 Directory contents is listed on the screen in columns (separated by tab):
 
 * first column: entry type (d = directory / f = file)
 * second column: entry size in bytes
-* third column: entry name
+* third column: file timestamp
+* foutth column: entry name
+
+## os.list([path])
+
+List the path contents. Similar to **os.ls()** but with some added features
+* displays free and total drive space
+* displays number of files in directory and used space
+* match files by wildchard
+
+Arguments:
+
+* path: directory path. This argument it's optional, and if is not provided the contents of the current directory are listed. Path can be absolute or relative to current working directory.
+* wildcard spec: optional, if given only the matching files are shown
+Returns: nothing
+
+```lua
+/ > os.list("sd")
+T  Size      Date/Time         Name
+-----------------------------------
+f      1137  10/02/2017 10:29  TEST.TXT
+f        13  01/01/1980 00:00  FOO.TXT
+f     13523  10/02/2017 10:38  TFTDEMO.LUA
+f     13523  10/02/2017 13:43  TEST.LUA
+f     13523  10/02/2017 13:44  TEST
+f     13523  10/02/2017 14:39  test_tft_demo.lua
+d         -  10/02/2017 14:50  PRoba
+f   1000000  11/02/2017 18:01  ftest
+f    190331  11/02/2017 00:13  tiger_1.jpg
+d         -  19/02/2017 17:38  www
+f     97543  19/02/2017 15:55  tiger.jpg
+-----------------------------------
+     1311KB in 9 files
+-----------------------------------
+FATFS: free 15061 MB of 15063 MB
+```
+
+```lua
+/ > os.list("sd","*.jpg")
+T  Size      Date/Time         Name
+-----------------------------------
+f    190331  11/02/2017 00:13  tiger_1.jpg
+f     97543  19/02/2017 15:55  tiger.jpg
+-----------------------------------
+     287874 in 2 files
+-----------------------------------
+FATFS: free 15061 MB of 15063 MB
+```
+
+Directory contents is listed on the screen in columns (separated by tab):
+
+* first column: entry type (d = directory / f = file)
+* second column: entry size in bytes
+* third column: file timestamp
+* foutth column: entry name
 
 ## os.cd(path)
 
